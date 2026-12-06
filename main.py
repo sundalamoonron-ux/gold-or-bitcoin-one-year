@@ -3,11 +3,17 @@
 
 Writes a single line of plain text to /output/entry.txt naming the better
 store of value a year from today, and why. No arguments needed.
+
+Angle (v2, audit 6 Dec 2026): supply elasticity, not the recycled "21M
+fixed" slogan. Gold's supply answers price -- when price rises, miners dig
+more and recycling rises. Bitcoin's supply never answers price, at any
+price. The line faces its own pick's main risk up front ("it can halve in
+a month") and still lands: the halving pun is deliberate.
 """
 
 import os
 
-LINE = "Bitcoin: 21M coins fixed, gold mines ~2% more a year. It can drop 10% in a day, but scarcity is what a store of value is for."
+LINE = "Bitcoin: it can halve in a month, but when price rises gold miners just dig more — Bitcoin's supply never answers price."
 
 
 def main():
@@ -17,8 +23,12 @@ def main():
     assert LINE.strip(), "entry must not be blank"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Self-check: what landed on disk must be byte-identical to LINE.
+    with open(out_path, "r", encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt does not match LINE"
 
 
 if __name__ == "__main__":
